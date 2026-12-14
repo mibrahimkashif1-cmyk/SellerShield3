@@ -1,0 +1,12 @@
+{
+  "name": "sellershield-profitability-platform",
+  "version": "2.0.0",
+  "description": "Business Protection, True Net Profit Intelligence & Order Risk Prediction Platform for Small Online Sellers",
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=18.x"
+  }
+}

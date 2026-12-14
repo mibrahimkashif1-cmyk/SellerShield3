@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SellerShield — Business Protection & Profitability Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FAFAFA;
+            color: #111827;
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .card {
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+        }
+        .btn-red {
+            background-color: #DC2626;
+            color: #FFFFFF;
+            transition: background-color 0.15s ease;
+        }
+        .btn-red:hover { background-color: #B91C1C; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Header -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-red-600 flex items-center justify-center text-white font-bold text-lg">
+                    S
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-bold text-lg tracking-tight text-gray-900">SellerShield</span>
+                        <span class="text-xs font-medium px-2 py-0.5 rounded bg-red-50 text-red-700 border border-red-200">Fashion & Apparel Ops</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <span id="user-badge" class="hidden text-xs font-medium text-gray-700 bg-gray-100 px-3 py-1.5 rounded-md border border-gray-200">
+                    Store: <strong id="user-email" class="text-gray-900"></strong>
+                </span>
+                <button id="auth-btn" onclick="toggleAuthModal()" class="text-sm font-medium text-gray-700 hover:text-red-600 px-3.5 py-2 rounded-lg border border-gray-300 bg-white hover:border-red-300 transition">
+                    Seller Sign In
+                </button>
+                <button id="logout-btn" onclick="logout()" class="hidden text-sm font-medium text-red-700 bg-red-50 hover:bg-red-100 px-3.5 py-2 rounded-lg border border-red-200 transition">
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 space-y-6">
+
+        <!-- Hero Value Banner -->
+        <div class="card rounded-xl p-6 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+            <div class="space-y-1 max-w-2xl">
+                <div class="text-xs font-bold uppercase tracking-wider text-red-600">Business Overview • December</div>
+                <h1 class="text-2xl font-bold text-gray-900 tracking-tight">True Net Profit & Loss-Prevention Intelligence</h1>
+                <p class="text-sm text-gray-600">
+                    Track what you actually earn after product, packaging, courier, ad spend, and return losses—and predict high-risk COD orders before dispatch.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 shrink-0">
+                <div class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-3">
+                    <div class="text-xs text-gray-500 font-medium">Total Revenue</div>
+                    <div id="kpi-revenue" class="text-lg font-bold text-gray-900 mt-0.5">Rs. 85,400</div>
+                </div>
+                <div class="bg-red-50/70 border border-red-200 rounded-lg px-4 py-3">
+                    <div class="text-xs text-red-700 font-medium">Actual Net Profit</div>
+                    <div id="kpi-profit" class="text-lg font-bold text-red-700 mt-0.5">Rs. 24,650</div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-3">
+                    <div class="text-xs text-gray-500 font-medium">Total Orders</div>
+                    <div id="kpi-orders" class="text-lg font-bold text-gray-900 mt-0.5">124</div>
+                </div>
+                <div class="bg-gray-50 border border-gray-200 rounded-lg px-4 py-3">
+                    <div class="text-xs text-gray-500 font-medium">Return Rate</div>
+                    <div id="kpi-return" class="text-lg font-bold text-gray-900 mt-0.5">8.2%</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module Navigation Tabs -->
+        <div class="border-b border-gray-200 flex gap-6 overflow-x-auto">
+            <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn pb-3 text-sm font-semibold border-b-2 border-red-600 text-red-600 whitespace-nowrap">
+                1. Overview & Smart Alerts
+            </button>
+            <button onclick="switchTab('profit')" id="tab-profit" class="tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 whitespace-nowrap">
+                2. True Profit & Loss Calculator
+            </button>
+            <button onclick="switchTab('ml')" id="tab-ml" class="tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 whitespace-nowrap">
+                3. ML Order Risk Predictor
+            </button>
+            <button onclick="switchTab('orders')" id="tab-orders" class="tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 whitespace-nowrap">
+                4. Order Management
+            </button>
+            <button onclick="switchTab('inventory')" id="tab-inventory" class="tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 whitespace-nowrap">
+                5. Product & Inventory
+            </button>
+            <button onclick="switchTab('rag')" id="tab-rag" class="tab-btn pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 whitespace-nowrap">
+                6. RAG Playbooks & Traces
+            </button>
+        </div>
+
+        <!-- TAB 1: Overview & Smart Business Recommendations -->
+        <section id="panel-dashboard" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <!-- Monthly Revenue vs Net Profit Chart -->
+            <div class="lg:col-span-7 card rounded-xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-gray-900">Monthly Revenue vs. True Net Profit (Rs.)</h2>
+                        <p class="text-xs text-gray-500">6-month trend showing gross revenue alongside actual profit after all expenses.</p>
+                    </div>
+                    <div class="flex items-center gap-4 text-xs font-medium">
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-gray-300 inline-block"></span>Revenue</span>
+                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-sm bg-red-600 inline-block"></span>Net Profit</span>
+                    </div>
+                </div>
+                <div id="chart-container" class="pt-4 grid grid-cols-6 gap-4 items-end h-56 border-b border-gray-200 pb-3 px-2"></div>
+            </div>
+
+            <!-- Smart Business Recommendations -->
+            <div class="lg:col-span-5 card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Smart Business Recommendations</h2>
+                    <p class="text-xs text-gray-500">Automated diagnostics explaining where money is earned or lost.</p>
+                </div>
+                <div id="alerts-container" class="space-y-3"></div>
+            </div>
+
+            <!-- Product Profitability Leaderboard -->
+            <div class="lg:col-span-12 card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">SKU-Level True Profitability & Return Impact</h2>
+                    <p class="text-xs text-gray-500">Identifies best-selling products, highest net margins, and SKUs eroding profit via returns or high ad costs.</p>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-xs uppercase text-gray-500 bg-gray-50 border-y border-gray-200">
+                            <tr>
+                                <th class="py-3 px-4">Product / SKU</th>
+                                <th class="py-3 px-4">Selling Price</th>
+                                <th class="py-3 px-4">Total Expenses / Unit</th>
+                                <th class="py-3 px-4">True Unit Profit</th>
+                                <th class="py-3 px-4">Net Margin</th>
+                                <th class="py-3 px-4">Return Loss</th>
+                                <th class="py-3 px-4">Total Net Profit</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-sku-body" class="divide-y divide-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: True Profit & Loss Calculator -->
+        <section id="panel-profit" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Unit Economics & True Profit Simulator</h2>
+                    <p class="text-xs text-gray-500">See why subtracting only product cost overestimates your real earnings.</p>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Selling Price (Rs.)</label>
+                        <input id="calc-price" type="number" value="1200" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Product Purchase Cost (Rs.)</label>
+                        <input id="calc-cost" type="number" value="450" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Packaging Cost (Rs.)</label>
+                        <input id="calc-pkg" type="number" value="50" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Courier Fee (Rs.)</label>
+                        <input id="calc-courier" type="number" value="180" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Ad Cost per Order (Rs.)</label>
+                        <input id="calc-ad" type="number" value="100" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Expected Return Rate (%)</label>
+                        <input id="calc-ret" type="number" value="8" oninput="recalcProfit()" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 card rounded-xl p-6 space-y-5">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Per-Order Profit Breakdown</h2>
+                    <p class="text-xs text-gray-500">Comparison between perceived gross margin and true net profit after operational deductions.</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="text-xs text-gray-500 font-medium">Perceived Profit (Price - Cost)</div>
+                        <div id="out-gross" class="text-2xl font-bold text-gray-900 mt-1">Rs. 750</div>
+                        <div class="text-xs text-gray-400 mt-1">Ignores courier, ads & packaging</div>
+                    </div>
+                    <div class="bg-red-50/70 border border-red-200 rounded-lg p-4">
+                        <div class="text-xs text-red-700 font-semibold">Actual Net Profit / Delivered</div>
+                        <div id="out-net" class="text-2xl font-bold text-red-700 mt-1">Rs. 420</div>
+                        <div id="out-margin" class="text-xs text-red-600 mt-1">35.0% True Net Margin</div>
+                    </div>
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                        <div class="text-xs text-gray-500 font-medium">Sunk Loss per Returned Parcel</div>
+                        <div id="out-retloss" class="text-2xl font-bold text-gray-900 mt-1">Rs. 230</div>
+                        <div class="text-xs text-gray-400 mt-1">Unrecovered packaging + courier</div>
+                    </div>
+                </div>
+
+                <div id="calc-waterfall" class="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-2 text-xs"></div>
+            </div>
+        </section>
+
+        <!-- TAB 3: ML Order Cancellation & Return Risk Predictor -->
+        <section id="panel-ml" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-5 card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Random Forest Order Outcome Predictor</h2>
+                    <p class="text-xs text-gray-500">Predicts cancellation/return likelihood from order & customer features before dispatch.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Order ID</label>
+                        <input id="ml-order-id" type="text" value="ORD-1024" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Order Value (Rs.)</label>
+                        <input id="ml-value" type="number" value="2600" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Payment Method</label>
+                        <select id="ml-payment" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="COD">Cash on Delivery (COD)</option>
+                            <option value="Online Transfer">Online / Bank Transfer</option>
+                            <option value="Card">Debit / Credit Card</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Delivery Zone</label>
+                        <select id="ml-city" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                            <option value="Tier-2">Tier-2 City</option>
+                            <option value="Tier-1 Metro">Tier-1 Metro (Lahore/Karachi/Isb)</option>
+                            <option value="Tier-3 / Remote">Tier-3 / Remote Area</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Previous Orders</label>
+                        <input id="ml-prev-orders" type="number" value="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">Previous Cancellations</label>
+                        <input id="ml-prev-cancels" type="number" value="2" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button onclick="runRiskPrediction()" class="flex-1 btn-red py-2.5 px-4 rounded-lg text-sm font-semibold">
+                        Predict Cancellation Risk
+                    </button>
+                    <button onclick="setLowRiskSample()" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-3 py-2.5 rounded-lg text-xs font-medium border border-gray-200">
+                        Repeat Buyer Sample
+                    </button>
+                </div>
+            </div>
+
+            <div class="lg:col-span-7 card rounded-xl p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Model Prediction & Recommended Action</h2>
+                    <span id="ml-badge" class="px-2.5 py-1 rounded text-xs font-semibold bg-gray-100 text-gray-600 border border-gray-200">Awaiting Input</span>
+                </div>
+
+                <div id="ml-placeholder" class="py-16 text-center text-sm text-gray-500">
+                    Click <strong>Predict Cancellation Risk</strong> to evaluate order outcome probabilities across the decision-tree ensemble.
+                </div>
+
+                <div id="ml-result" class="hidden space-y-4">
+                    <div class="grid grid-cols-3 gap-3">
+                        <div class="bg-gray-50 p-3.5 rounded-lg border border-gray-200">
+                            <div class="text-xs text-gray-500">Cancellation Probability</div>
+                            <div id="ml-prob" class="text-2xl font-bold text-red-600 mt-0.5">--%</div>
+                        </div>
+                        <div class="bg-gray-50 p-3.5 rounded-lg border border-gray-200">
+                            <div class="text-xs text-gray-500">Risk Classification</div>
+                            <div id="ml-level" class="text-base font-bold text-gray-900 mt-1.5">--</div>
+                        </div>
+                        <div class="bg-gray-50 p-3.5 rounded-lg border border-gray-200">
+                            <div class="text-xs text-gray-500">Tree Ensemble Votes</div>
+                            <div id="ml-votes" class="text-xs font-mono font-semibold text-gray-800 mt-2">--</div>
+                        </div>
+                    </div>
+
+                    <div class="bg-red-50/70 border border-red-200 rounded-lg p-4">
+                        <div class="text-xs font-bold uppercase tracking-wider text-red-700 mb-1">Operational Recommendation</div>
+                        <p id="ml-rec" class="text-sm font-medium text-gray-900"></p>
+                    </div>
+
+                    <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 space-y-2">
+                        <div class="text-xs font-bold uppercase tracking-wider text-gray-700">Contributing Risk Signals</div>
+                        <ul id="ml-factors" class="list-disc pl-5 text-xs text-gray-700 space-y-1"></ul>
+                    </div>
+
+                    <div class="bg-white border border-gray-200 rounded-lg p-3.5 text-xs text-gray-600">
+                        <strong class="text-gray-900">Matched Playbook (<span id="ml-pb-id"></span>):</strong> <span id="ml-pb-text"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: Order Management -->
+        <section id="panel-orders" class="hidden space-y-6">
+            <div class="card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Record New Customer Order</h2>
+                    <p class="text-xs text-gray-500">Automatically computes net profit and runs cancellation risk scoring upon creation.</p>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
+                    <input id="ord-customer" type="text" placeholder="Customer Name & City" value="Mariam S. (Faisalabad)" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <select id="ord-sku" class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                        <option value="SKU-101">SKU-101 • Georgette Hijab (Rs. 1,200)</option>
+                        <option value="SKU-102">SKU-102 • Silk Chiffon Scarf (Rs. 1,450)</option>
+                        <option value="SKU-103">SKU-103 • Cotton Jersey Wrap (Rs. 850)</option>
+                        <option value="SKU-104">SKU-104 • Medina Niqab Layer (Rs. 750)</option>
+                        <option value="SKU-105">SKU-105 • Pleated Kimono Abaya (Rs. 2,600)</option>
+                    </select>
+                    <select id="ord-pay" class="border border-gray-300 rounded-lg px-3 py-2 text-sm bg-white">
+                        <option value="COD">COD</option>
+                        <option value="Online Transfer">Online Transfer</option>
+                    </select>
+                    <input id="ord-cancels" type="number" placeholder="Prior Cancels" value="0" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <button onclick="createOrder()" class="btn-red rounded-lg px-4 py-2 text-sm font-semibold">Add Order</button>
+                </div>
+            </div>
+
+            <div class="card rounded-xl p-6 space-y-4">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Order Fulfillment & Return Tracker</h2>
+                    <span class="text-xs text-gray-500">Update order status to see live impact on net profit</span>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-xs uppercase text-gray-500 bg-gray-50 border-y border-gray-200">
+                            <tr>
+                                <th class="py-3 px-4">Order ID</th>
+                                <th class="py-3 px-4">Customer</th>
+                                <th class="py-3 px-4">Product</th>
+                                <th class="py-3 px-4">Payment</th>
+                                <th class="py-3 px-4">Cancel Risk</th>
+                                <th class="py-3 px-4">Net Profit</th>
+                                <th class="py-3 px-4">Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-tbody" class="divide-y divide-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: Product & Inventory Management -->
+        <section id="panel-inventory" class="hidden space-y-6">
+            <div class="card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Add Product to Catalog</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-6 gap-3">
+                    <input id="prod-name" type="text" placeholder="Product Name (e.g. Modal Hijab)" class="sm:col-span-2 border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <input id="prod-cost" type="number" placeholder="Purchase Cost (Rs.)" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <input id="prod-price" type="number" placeholder="Selling Price (Rs.)" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <input id="prod-stock" type="number" placeholder="Initial Stock" value="25" class="border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <button onclick="addProduct()" class="btn-red rounded-lg px-4 py-2 text-sm font-semibold">Save SKU</button>
+                </div>
+            </div>
+
+            <div class="card rounded-xl p-6">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead class="text-xs uppercase text-gray-500 bg-gray-50 border-y border-gray-200">
+                            <tr>
+                                <th class="py-3 px-4">SKU</th>
+                                <th class="py-3 px-4">Product Name</th>
+                                <th class="py-3 px-4">Cost Price</th>
+                                <th class="py-3 px-4">Selling Price</th>
+                                <th class="py-3 px-4">Available Stock</th>
+                                <th class="py-3 px-4">Inventory Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventory-tbody" class="divide-y divide-gray-200"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: RAG Playbooks & System Execution Traces -->
+        <section id="panel-rag" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-6 card rounded-xl p-6 space-y-4">
+                <div class="border-b border-gray-100 pb-3">
+                    <h2 class="text-base font-bold text-gray-900">Loss-Prevention Playbooks (Vector RAG)</h2>
+                    <p class="text-xs text-gray-500">Semantic search over seller protection & margin rules using cosine similarity.</p>
+                </div>
+                <div class="flex gap-2">
+                    <input id="rag-q" type="text" placeholder="Query playbooks (e.g. COD confirmation, return rate)..." class="flex-1 border border-gray-300 rounded-lg px-3 py-2 text-sm">
+                    <button onclick="searchPlaybooks()" class="btn-red px-4 py-2 rounded-lg text-sm font-semibold">Search</button>
+                </div>
+                <div id="rag-list" class="space-y-3"></div>
+            </div>
+
+            <div class="lg:col-span-6 card rounded-xl p-6 space-y-4">
+                <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                    <div>
+                        <h2 class="text-base font-bold text-gray-900">Model & RAG Execution Traces</h2>
+                        <p class="text-xs text-gray-500">Step-by-step latency logs for ML inference and vector retrieval.</p>
+                    </div>
+                    <button onclick="loadTraces()" class="text-xs font-semibold text-gray-700 bg-gray-100 px-3 py-1.5 rounded border border-gray-200">Refresh</button>
+                </div>
+                <div id="traces-list" class="space-y-3 mono text-xs"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+        <div class="bg-white border border-gray-200 rounded-xl max-w-md w-full p-6 space-y-4 shadow-xl">
+            <div class="flex justify-between items-center border-b border-gray-100 pb-3">
+                <h3 class="text-base font-bold text-gray-900">Seller Portal Sign In</h3>
+                <button onclick="toggleAuthModal()" class="text-gray-400 hover:text-gray-700 font-bold text-lg">&times;</button>
+            </div>
+            <p class="text-xs text-gray-500">Sign in to authenticate API requests with a signed JWT Bearer token.</p>
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Store Email</label>
+                <input id="login-email" type="email" value="noor.wear@sellershield.pk" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+            </div>
+            <div>
+                <label class="block text-xs font-semibold text-gray-700 mb-1">Password</label>
+                <input id="login-password" type="password" value="SellerShield2026!" class="w-full border border-gray-300 rounded-lg px-3 py-2 text-sm">
+            </div>
+            <button onclick="login()" class="w-full btn-red py-2.5 rounded-lg text-sm font-semibold">Sign In</button>
+        </div>
+    </div>
+
+    <script>
+        let authToken = localStorage.getItem('ss_token') || '';
+        let currentUser = localStorage.getItem('ss_user') || '';
+
+        function updateAuthUI() {
+            if (authToken) {
+                document.getElementById('user-badge').classList.remove('hidden');
+                document.getElementById('user-email').textContent = currentUser;
+                document.getElementById('auth-btn').classList.add('hidden');
+                document.getElementById('logout-btn').classList.remove('hidden');
+            } else {
+                document.getElementById('user-badge').classList.add('hidden');
+                document.getElementById('auth-btn').classList.remove('hidden');
+                document.getElementById('logout-btn').classList.add('hidden');
+            }
+        }
+
+        function toggleAuthModal() { document.getElementById('auth-modal').classList.toggle('hidden'); }
+
+        async function login() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const res = await fetch('/api/auth', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await res.json();
+            if (data.token) {
+                authToken = data.token;
+                currentUser = data.user.store + ' (' + data.user.email + ')';
+                localStorage.setItem('ss_token', authToken);
+                localStorage.setItem('ss_user', currentUser);
+                updateAuthUI();
+                toggleAuthModal();
+            }
+        }
+
+        function logout() {
+            authToken = '';
+            currentUser = '';
+            localStorage.removeItem('ss_token');
+            localStorage.removeItem('ss_user');
+            updateAuthUI();
+        }
+
+        function switchTab(tab) {
+            ['dashboard', 'profit', 'ml', 'orders', 'inventory', 'rag'].forEach(t => {
+                document.getElementById('panel-' + t).classList.add('hidden');
+                const btn = document.getElementById('tab-' + t);
+                btn.classList.remove('border-red-600', 'text-red-600', 'font-semibold');
+                btn.classList.add('border-transparent', 'text-gray-500', 'font-medium');
+            });
+            document.getElementById('panel-' + tab).classList.remove('hidden');
+            const active = document.getElementById('tab-' + tab);
+            active.classList.remove('border-transparent', 'text-gray-500', 'font-medium');
+            active.classList.add('border-red-600', 'text-red-600', 'font-semibold');
+
+            if (tab === 'rag') { searchPlaybooks(); loadTraces(); }
+        }
+
+        async function loadOverview() {
+            const res = await fetch('/api/overview');
+            const data = await res.json();
+
+            document.getElementById('kpi-revenue').textContent = 'Rs. ' + data.kpis.total_revenue.toLocaleString();
+            document.getElementById('kpi-profit').textContent = 'Rs. ' + data.kpis.net_profit.toLocaleString();
+            document.getElementById('kpi-orders').textContent = data.kpis.total_orders;
+            document.getElementById('kpi-return').textContent = data.kpis.return_rate + '%';
+
+            // Render Bar Chart
+            const maxRev = Math.max(...data.monthly_series.map(m => m.revenue));
+            document.getElementById('chart-container').innerHTML = data.monthly_series.map(m => {
+                const revH = Math.round((m.revenue / maxRev) * 165);
+                const profH = Math.round((m.profit / maxRev) * 165);
+                return `
+                    <div class="flex flex-col items-center gap-2">
+                        <div class="flex items-end gap-1.5 h-44">
+                            <div title="Revenue: Rs. ${m.revenue}" style="height:${revH}px" class="w-4 bg-gray-300 rounded-t"></div>
+                            <div title="Net Profit: Rs. ${m.profit}" style="height:${profH}px" class="w-4 bg-red-600 rounded-t"></div>
+                        </div>
+                        <span class="text-xs font-medium text-gray-600">${m.month}</span>
+                    </div>
+                `;
+            }).join('');
+
+            // Render Smart Alerts
+            document.getElementById('alerts-container').innerHTML = data.smart_alerts.map(a => `
+                <div class="p-3.5 rounded-lg border ${a.type === 'danger' ? 'bg-red-50/70 border-red-200' : a.type === 'warning' ? 'bg-amber-50/70 border-amber-200' : 'bg-gray-50 border-gray-200'}">
+                    <div class="text-xs font-bold ${a.type === 'danger' ? 'text-red-700' : a.type === 'warning' ? 'text-amber-800' : 'text-gray-900'}">${a.title}</div>
+                    <p class="text-xs text-gray-600 mt-1 leading-relaxed">${a.detail}</p>
+                </div>
+            `).join('');
+
+            // Render SKU Profitability Table
+            document.getElementById('dashboard-sku-body').innerHTML = data.products.map(p => {
+                const exp = p.cost_price + p.packaging_cost + p.courier_cost + p.ad_cost;
+                return `
+                    <tr class="hover:bg-gray-50">
+                        <td class="py-3 px-4 font-semibold text-gray-900">${p.name} <span class="text-xs text-gray-400 mono">(${p.id})</span></td>
+                        <td class="py-3 px-4">Rs. ${p.selling_price.toLocaleString()}</td>
+                        <td class="py-3 px-4 text-gray-600">Rs. ${exp.toLocaleString()}</td>
+                        <td class="py-3 px-4 font-bold text-gray-900">Rs. ${p.unit_profit.toLocaleString()}</td>
+                        <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold ${p.margin_pct >= 25 ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'}">${p.margin_pct}%</span></td>
+                        <td class="py-3 px-4 text-red-600 font-medium">-Rs. ${p.return_loss.toLocaleString()}</td>
+                        <td class="py-3 px-4 font-bold text-red-700">Rs. ${p.total_net_profit.toLocaleString()}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            renderOrdersTable(data.orders);
+            renderInventoryTable(data.products);
+        }
+
+        function recalcProfit() {
+            const price = Number(document.getElementById('calc-price').value) || 0;
+            const cost = Number(document.getElementById('calc-cost').value) || 0;
+            const pkg = Number(document.getElementById('calc-pkg').value) || 0;
+            const courier = Number(document.getElementById('calc-courier').value) || 0;
+            const ad = Number(document.getElementById('calc-ad').value) || 0;
+
+            const gross = price - cost;
+            const net = price - cost - pkg - courier - ad;
+            const margin = price > 0 ? ((net / price) * 100).toFixed(1) : 0;
+            const retLoss = pkg + courier;
+
+            document.getElementById('out-gross').textContent = 'Rs. ' + gross.toLocaleString();
+            document.getElementById('out-net').textContent = 'Rs. ' + net.toLocaleString();
+            document.getElementById('out-margin').textContent = margin + '% True Net Margin';
+            document.getElementById('out-retloss').textContent = 'Rs. ' + retLoss.toLocaleString();
+
+            document.getElementById('calc-waterfall').innerHTML = `
+                <div class="flex justify-between"><span>Selling Price</span><strong class="text-gray-900">Rs. ${price}</strong></div>
+                <div class="flex justify-between text-gray-600"><span>− Product Purchase Cost</span><span>- Rs. ${cost}</span></div>
+                <div class="flex justify-between text-gray-600"><span>− Packaging Material</span><span>- Rs. ${pkg}</span></div>
+                <div class="flex justify-between text-gray-600"><span>− Courier Delivery Charge</span><span>- Rs. ${courier}</span></div>
+                <div class="flex justify-between text-gray-600"><span>− Instagram / Facebook Ad Spend</span><span>- Rs. ${ad}</span></div>
+                <div class="flex justify-between border-t border-gray-300 pt-2 font-bold text-red-700"><span>= Actual Net Profit</span><span>Rs. ${net}</span></div>
+            `;
+        }
+
+        function setLowRiskSample() {
+            document.getElementById('ml-order-id').value = 'ORD-1025';
+            document.getElementById('ml-value').value = '1200';
+            document.getElementById('ml-payment').value = 'Online Transfer';
+            document.getElementById('ml-city').value = 'Tier-1 Metro';
+            document.getElementById('ml-prev-orders').value = '4';
+            document.getElementById('ml-prev-cancels').value = '0';
+        }
+
+        async function runRiskPrediction() {
+            const payload = {
+                order_id: document.getElementById('ml-order-id').value,
+                order_value: document.getElementById('ml-value').value,
+                payment_method: document.getElementById('ml-payment').value,
+                city_tier: document.getElementById('ml-city').value,
+                prev_orders: document.getElementById('ml-prev-orders').value,
+                prev_cancellations: document.getElementById('ml-prev-cancels').value
+            };
+            const res = await fetch('/api/predict', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            document.getElementById('ml-placeholder').classList.add('hidden');
+            document.getElementById('ml-result').classList.remove('hidden');
+
+            document.getElementById('ml-prob').textContent = data.cancellation_probability + '%';
+            document.getElementById('ml-level').textContent = data.risk_level;
+            document.getElementById('ml-votes').textContent = `T1:${data.tree_votes.history_tree}% | T2:${data.tree_votes.payment_value_tree}% | T3:${data.tree_votes.logistics_tree}%`;
+            document.getElementById('ml-rec').textContent = data.recommendation;
+            document.getElementById('ml-factors').innerHTML = data.factors.map(f => `<li>${f}</li>`).join('');
+            document.getElementById('ml-pb-id').textContent = data.playbook.id;
+            document.getElementById('ml-pb-text').textContent = data.playbook.content;
+
+            const badge = document.getElementById('ml-badge');
+            if (data.cancellation_probability >= 65) {
+                badge.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-red-100 text-red-800 border border-red-200';
+                badge.textContent = 'ELEVATED RISK • CONFIRM FIRST';
+            } else if (data.cancellation_probability >= 38) {
+                badge.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200';
+                badge.textContent = 'MODERATE RISK';
+            } else {
+                badge.className = 'px-2.5 py-1 rounded text-xs font-semibold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                badge.textContent = 'LOW RISK • DISPATCH';
+            }
+        }
+
+        function renderOrdersTable(orders) {
+            document.getElementById('orders-tbody').innerHTML = orders.map(o => `
+                <tr class="hover:bg-gray-50">
+                    <td class="py-3 px-4 mono text-xs font-semibold text-gray-900">${o.order_id}</td>
+                    <td class="py-3 px-4 text-gray-700">${o.customer}</td>
+                    <td class="py-3 px-4 text-gray-700">${o.product_name}</td>
+                    <td class="py-3 px-4 text-xs font-medium">${o.payment_method}</td>
+                    <td class="py-3 px-4 font-bold ${o.risk_score >= 65 ? 'text-red-600' : 'text-gray-700'}">${o.risk_score}%</td>
+                    <td class="py-3 px-4 font-bold ${o.net_profit < 0 ? 'text-red-600' : 'text-emerald-700'}">Rs. ${o.net_profit}</td>
+                    <td class="py-3 px-4">
+                        <select onchange="updateOrderStatus('${o.order_id}', this.value)" class="border border-gray-300 rounded px-2 py-1 text-xs bg-white">
+                            ${['Pending Confirmation', 'Confirmed', 'Dispatched', 'Delivered', 'Cancelled', 'Returned'].map(s =>
+                                `<option value="${s}" ${o.status === s ? 'selected' : ''}>${s}</option>`
+                            ).join('')}
+                        </select>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function createOrder() {
+            const payload = {
+                customer: document.getElementById('ord-customer').value,
+                sku_id: document.getElementById('ord-sku').value,
+                payment_method: document.getElementById('ord-pay').value,
+                prev_cancellations: document.getElementById('ord-cancels').value
+            };
+            await fetch('/api/orders', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            loadOverview();
+        }
+
+        async function updateOrderStatus(order_id, status) {
+            await fetch('/api/orders', {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ order_id, status })
+            });
+            loadOverview();
+        }
+
+        function renderInventoryTable(products) {
+            document.getElementById('inventory-tbody').innerHTML = products.map(p => `
+                <tr class="hover:bg-gray-50">
+                    <td class="py-3 px-4 mono text-xs font-semibold text-gray-900">${p.id}</td>
+                    <td class="py-3 px-4 font-medium text-gray-900">${p.name}</td>
+                    <td class="py-3 px-4">Rs. ${p.cost_price}</td>
+                    <td class="py-3 px-4">Rs. ${p.selling_price}</td>
+                    <td class="py-3 px-4 font-bold">${p.stock} units</td>
+                    <td class="py-3 px-4">
+                        ${p.stock <= 8
+                            ? '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-700">Low Stock Alert</span>'
+                            : '<span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-50 text-emerald-700">In Stock</span>'}
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        async function addProduct() {
+            const payload = {
+                name: document.getElementById('prod-name').value,
+                cost_price: document.getElementById('prod-cost').value,
+                selling_price: document.getElementById('prod-price').value,
+                stock: document.getElementById('prod-stock').value
+            };
+            if (!payload.name || !payload.cost_price || !payload.selling_price) return alert('Fill in product name, cost, and price.');
+            await fetch('/api/products', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            document.getElementById('prod-name').value = '';
+            loadOverview();
+        }
+
+        async function searchPlaybooks() {
+            const q = document.getElementById('rag-q').value || 'COD cancellation prevention margin';
+            const res = await fetch('/api/rag?q=' + encodeURIComponent(q));
+            const data = await res.json();
+            document.getElementById('rag-list').innerHTML = data.results.map(item => `
+                <div class="bg-gray-50 border border-gray-200 p-3.5 rounded-lg space-y-1.5">
+                    <div class="flex justify-between items-center">
+                        <span class="text-xs font-bold text-red-700">${item.id} • ${item.category}</span>
+                        <span class="text-xs bg-white px-2 py-0.5 rounded border border-gray-200">Cosine: ${(item.similarity * 100).toFixed(1)}%</span>
+                    </div>
+                    <div class="text-xs font-bold text-gray-900">${item.title}</div>
+                    <p class="text-xs text-gray-600 leading-relaxed">${item.content}</p>
+                </div>
+            `).join('');
+        }
+
+        async function loadTraces() {
+            const res = await fetch('/api/traces');
+            const data = await res.json();
+            document.getElementById('traces-list').innerHTML = data.traces.map(t => `
+                <div class="bg-gray-50 border border-gray-200 p-3.5 rounded-lg space-y-1.5">
+                    <div class="flex justify-between text-gray-600">
+                        <span><strong class="text-red-700">${t.trace_id}</strong> • Order ${t.order_id}</span>
+                        <span>${t.total_latency_ms}ms</span>
+                    </div>
+                    <div class="pl-3 border-l-2 border-red-500 space-y-1">
+                        ${t.steps.map(s => `<div><strong class="text-red-700">[${s.step}]</strong> ${s.detail} <span class="text-gray-400">(${s.duration_ms}ms)</span></div>`).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        updateAuthUI();
+        recalcProfit();
+        loadOverview();
+    </script>
+</body>
+</html>
